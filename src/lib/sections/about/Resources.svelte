@@ -1,10 +1,6 @@
 <script lang="ts">
 	import Panel from "#lib/components/visual/Panel.svelte";
-	import {
-		CONTACT_EMAIL,
-		DISCORD_URL,
-		GITHUB_URL_VERT,
-	} from "#lib/util/consts";
+	import { CONTACT_EMAIL, DISCORD_URL } from "#lib/util/consts";
 	import { effects } from "#lib/store/index.svelte";
 	import {
 		CodeXmlIcon,
@@ -39,9 +35,8 @@
 			{m["about.resources.discord"]()}
 		</a>
 		<a
-			href={GITHUB_URL_VERT}
-			target="_blank"
-			rel="external noopener noreferrer"
+			href="/source"
+			download
 			class={clsx(
 				"btn flex flex-1 items-center justify-center gap-2 rounded-full bg-button p-4 text-black dynadark:text-white",
 				!$effects && "!scale-100",

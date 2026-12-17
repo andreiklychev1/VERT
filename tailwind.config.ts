@@ -45,6 +45,7 @@ export default {
 			fontFamily: {
 				display: "var(--font-display)",
 				body: "var(--font-body)",
+				mono: "var(--font-mono)",
 			},
 			blur: {
 				xs: "2px",

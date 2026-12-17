@@ -1,0 +1,18 @@
+services:
+  tools:
+    build:
+      context: ..
+      dockerfile: service/Dockerfile
+    ports:
+      - "127.0.0.1:4100:4100"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1g,mode=1777
+    mem_limit: 2g
+    pids_limit: 140
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+

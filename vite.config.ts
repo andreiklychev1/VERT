@@ -32,6 +32,7 @@ export default defineConfig(({ command }) => {
 			preprocess: vitePreprocess(),
 			adapter: adapter(),
 			paths: {
+				base: "/all-formats",
 				relative: false,
 			},
 		}),

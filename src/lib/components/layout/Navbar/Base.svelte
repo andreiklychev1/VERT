@@ -20,7 +20,6 @@
 	} from "@lucide/svelte";
 	import { quintOut } from "svelte/easing";
 	import Panel from "../../visual/Panel.svelte";
-	import Logo from "../../visual/svg/Logo.svelte";
 	import { beforeNavigate } from "$app/navigation";
 	import { resolve } from "$app/paths";
 	import Tooltip from "#lib/components/visual/Tooltip.svelte";
@@ -71,8 +70,9 @@
 	const linkRects = $derived(links.map((l) => l.getBoundingClientRect()));
 
 	const selectedIndex = $derived(
-		items.findIndex((i) => i.activeMatch(page.url.pathname)),
+		items.findIndex((i) => i.activeMatch(navPath(page.url.pathname))),
 	);
+	const navPath = (pathname: string) => pathname.replace(/^\/all-formats(?=\/|$)/, "") || "/";
 
 	const isSecretPage = $derived(selectedIndex === -1);
 
@@ -88,10 +88,10 @@
 
 	beforeNavigate((e) => {
 		const oldIndex = items.findIndex((i) =>
-			i.activeMatch(e.from?.url.pathname || ""),
+			i.activeMatch(navPath(e.from?.url.pathname || "")),
 		);
 		const newIndex = items.findIndex((i) =>
-			i.activeMatch(e.to?.url.pathname || ""),
+			i.activeMatch(navPath(e.to?.url.pathname || "")),
 		);
 		if (newIndex < oldIndex) {
 			goingLeft.set(true);
@@ -105,13 +105,13 @@
 	{@const Icon = item.icon}
 	<a
 		bind:this={links[index]}
-		href={item.url}
+		href={resolve(item.url as "/" | "/convert" | "/settings" | "/about")}
 		aria-label={item.name}
 		class={clsx(
 			"relative z-10 flex h-full min-w-16 flex-1 items-center justify-center gap-3 overflow-hidden rounded-xl md:min-w-32",
 			{
 				"bg-panel-highlight":
-					item.activeMatch(page.url.pathname) && !browser,
+					item.activeMatch(navPath(page.url.pathname)) && !browser,
 			},
 		)}
 		draggable={false}
@@ -186,12 +186,10 @@
 			></div>
 		{/if}
 		<a
-			class="hidden h-full w-28 items-center justify-center rounded-xl bg-accent md:flex"
+			class="brand-wordmark hidden h-full w-28 items-center justify-center rounded-xl md:flex"
 			href={resolve("/")}
 		>
-			<div class="h-5 w-full">
-				<Logo />
-			</div>
+			2часа
 		</a>
 		{#each items as item, i (item.url)}
 			{@render link(item, i)}

@@ -2,6 +2,7 @@
 	import { m } from "#lib/paraglide/messages";
 	import { link, sanitize } from "#lib/store/index.svelte";
 	import { ShieldCheckIcon } from "@lucide/svelte";
+	import { resolve } from "$app/paths";
 </script>
 
 <div class="flex h-full flex-col items-center">
@@ -38,7 +39,7 @@
 						["about_link", "stripe_link"],
 						m["privacy.donations.description"](),
 						[
-							"/about",
+							resolve("/about"),
 							"https://stripe.com/docs/disputes/prevention/advanced-fraud-detection",
 						],
 						[false, true],
@@ -68,7 +69,7 @@
 						["settings_link", "plausible_link"],
 						m["privacy.analytics.description"](),
 						[
-							"/settings",
+							resolve("/settings"),
 							"https://plausible.io/privacy-focused-web-analytics",
 						],
 						[false, true],
@@ -81,7 +82,7 @@
 				{@html link(
 					["settings_link"],
 					m["privacy.debugging.description"](),
-					["/settings"],
+					[resolve("/settings")],
 					[false],
 				)}
 			</p>
@@ -94,7 +95,7 @@
 					link(
 						["settings_link"],
 						m["privacy.local_storage.description"](),
-						["/settings"],
+					[resolve("/settings")],
 						[false],
 					),
 				)}

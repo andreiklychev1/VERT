@@ -1,0 +1,4 @@
+convert.2hours.online, pdf.2hours.online {
+	reverse_proxy 127.0.0.1:4100
+}
+

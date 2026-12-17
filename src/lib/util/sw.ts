@@ -1,5 +1,6 @@
 import { m } from "#lib/paraglide/messages.js";
 import { browser } from "$app/env";
+import { base } from "$app/paths";
 import { ToastManager } from "./toast.svelte";
 
 const COI_RELOAD_KEY = "vertCoiReloaded";
@@ -25,9 +26,9 @@ class ServiceWorkerManager {
 
 		try {
 			this.registration = await navigator.serviceWorker.register(
-				"/sw.js",
+				`${base}/sw.js`,
 				{
-					scope: "/",
+					scope: `${base}/`,
 				},
 			);
 

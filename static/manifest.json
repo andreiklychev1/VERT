@@ -1,33 +1,11 @@
 {
-	"name": "VERT",
-	"short_name": "VERT",
-	"description": "The file converter you'll love",
-	"start_url": "/",
-	"display": "standalone",
-	"background_color": "#ffffff",
-	"theme_color": "#F2ABEE",
-	"icons": [
-		{
-			"src": "lettermark.jpg",
-			"sizes": "192x192",
-			"type": "image/jpeg"
-		},
-		{
-			"src": "lettermark.jpg",
-			"sizes": "512x512",
-			"type": "image/jpeg"
-		},
-		{
-			"src": "lettermark_maskable.png",
-			"sizes": "192x192",
-			"type": "image/png",
-			"purpose": "maskable"
-		},
-		{
-			"src": "lettermark_maskable.png",
-			"sizes": "512x512",
-			"type": "image/png",
-			"purpose": "maskable"
-		}
-	]
+  "name": "2часа · Конвертер в браузере",
+  "short_name": "2часа",
+  "lang": "ru",
+  "description": "Преобразование файлов в браузере",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1016",
+  "theme_color": "#0b1016"
 }

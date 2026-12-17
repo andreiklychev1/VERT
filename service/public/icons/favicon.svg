@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Знак 2часа: двойка, нижняя черта которой разгоняется в золотую комету. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c5234"/>
+      <stop offset="1" stop-color="#1b3421"/>
+    </linearGradient>
+    <linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="76" y2="0">
+      <stop offset="0" stop-color="#f3eee0"/>
+      <stop offset="1" stop-color="#f0bf57"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f0bf57" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f0bf57" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" rx="23" fill="url(#bg)"/>
+  <path d="M30 39c0-12 9-19 20.5-19S70 27 70 38c0 9-6 15-15 22L32 76" fill="none" stroke="#f3eee0" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 76h40" fill="none" stroke="url(#tail)" stroke-width="10.5" stroke-linecap="round"/>
+  <circle cx="75" cy="76" r="15" fill="url(#glow)"/>
+  <circle cx="75" cy="76" r="8.5" fill="#f0bf57"/>
+</svg>

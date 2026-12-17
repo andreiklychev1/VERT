@@ -21,7 +21,7 @@
 	import Dropdown from "#lib/components/functional/Dropdown.svelte";
 	import clsx from "clsx";
 
-	let currentLocale = $state("en");
+	let currentLocale = $state("ru");
 
 	const getLanguageDisplayName = (locale: string) => {
 		try {

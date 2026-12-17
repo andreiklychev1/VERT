@@ -6,10 +6,10 @@ dist/
 .vercel/
 .vscode/
 
-LICENSE
-README.md
-Dockerfile
-docker-compose.yml
+.git/
+.github-import/
+source.tar.gz
+.local/
 .npmrc
 .prettier*
 .gitignore
