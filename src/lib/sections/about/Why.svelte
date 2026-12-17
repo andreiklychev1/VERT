@@ -3,6 +3,7 @@
 	import { MessageCircleQuestionMarkIcon } from "@lucide/svelte";
 	import { m } from "#lib/paraglide/messages";
 	import { link, sanitize } from "#lib/store/index.svelte";
+	import { resolve } from "$app/paths";
 </script>
 
 <Panel class="flex flex-col gap-3 p-6">
@@ -16,7 +17,7 @@
 	</h2>
 	<p class="text-lg font-normal">
 		{@html sanitize(
-			link(["privacy_link"], m["about.why.description"](), ["/privacy"]),
+			link(["privacy_link"], m["about.why.description"](), [resolve("/privacy")]),
 		)}
 	</p>
 </Panel>

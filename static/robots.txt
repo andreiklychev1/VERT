@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vert.sh/sitemap.xml
+Sitemap: https://convert.2hours.online/sitemap.xml
+Sitemap: https://pdf.2hours.online/sitemap.xml

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { goto, beforeNavigate, afterNavigate } from "$app/navigation";
-	import { resolve } from "$app/paths";
+	import { base, resolve } from "$app/paths";
 
 	import { PUB_PLAUSIBLE_URL, PUB_HOSTNAME } from "$app/env/public";
 	import { DISABLE_ALL_EXTERNAL_REQUESTS, VERT_NAME } from "#lib/util/consts";
@@ -180,47 +180,42 @@
 
 <svelte:head>
 	<title>{VERT_NAME}</title>
-	<meta name="theme-color" content="#F2ABEE" />
+	<meta name="theme-color" content="#0b1016" />
+	<link rel="stylesheet" href="{base}/brand-fonts.css" />
 	<meta
 		name="title"
-		content="{VERT_NAME} — Free, fast, and awesome file converter"
+		content={VERT_NAME}
 	/>
 	<meta
 		name="description"
-		content="With VERT, you can quickly convert any image, video, audio, and document file. No ads, no tracking, open source, and all processing is done on your device."
+		content="Преобразуйте видео, аудио, изображения и документы в браузере с помощью 2часа."
 	/>
-	<meta property="og:url" content="https://vert.sh" />
+	<meta property="og:url" content="https://convert.2hours.online/all-formats/" />
+	<meta property="og:locale" content="ru_RU" />
 	<meta property="og:type" content="website" />
 	<meta
 		property="og:title"
-		content="{VERT_NAME} — Free, fast, and awesome file converter"
+		content={VERT_NAME}
 	/>
 	<meta
 		property="og:description"
-		content="With VERT, you can quickly convert any image, video, audio, and document file. No ads, no tracking, open source, and all processing is done on your device."
+		content="Преобразуйте видео, аудио, изображения и документы в браузере."
 	/>
-	<meta property="og:image" content="https://vert.sh/VERT_Feature.webp" />
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="twitter:domain" content="vert.sh" />
-	<meta property="twitter:url" content="https://vert.sh" />
+	<meta name="twitter:card" content="summary" />
+	<meta property="twitter:domain" content="convert.2hours.online" />
 	<meta
 		property="twitter:title"
-		content="{VERT_NAME} — Free, fast, and awesome file converter"
+		content={VERT_NAME}
 	/>
 	<meta
 		property="twitter:description"
-		content="With VERT, you can quickly convert any image, video, audio, and document file. No ads, no tracking, open source, and all processing is done on your device."
+		content="Преобразуйте видео, аудио, изображения и документы в браузере."
 	/>
-	<meta
-		property="twitter:image"
-		content="https://vert.sh/VERT_Feature.webp"
-	/>
-	<link rel="manifest" href="/manifest.json" />
-	<link rel="canonical" href="https://vert.sh/" />
+	<link rel="manifest" href="{base}/manifest.json" />
 	{#if enablePlausible}
 		<script
 			defer
-			data-domain={PUB_HOSTNAME || "vert.sh"}
+			data-domain={PUB_HOSTNAME || "convert.2hours.online"}
 			src="{PUB_PLAUSIBLE_URL}/js/script.js"
 		></script>
 	{/if}
@@ -246,6 +241,10 @@
 		<Layout.UploadRegion />
 
 		<div>
+			<div class="flex justify-center gap-4 py-2 text-sm text-muted">
+				<a href="/" class="hover:underline">Каталог «2часа»</a>
+				<a href="https://pdf.2hours.online/" class="hover:underline">Инструменты PDF</a>
+			</div>
 			<Layout.MobileLogo />
 			<Navbar.Desktop />
 		</div>

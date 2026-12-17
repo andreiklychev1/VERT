@@ -2,15 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url(@fontsource/radio-canada-big/600.css);
-@import url("#lib/assets/style/host-grotesk.css");
-
 :root {
 	--font-body:
-		"Host Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+		"Inter Tight", system-ui, -apple-system, BlinkMacSystemFont,
 		"Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
 		"Helvetica Neue", sans-serif;
-	--font-display: "Radio Canada Big", var(--font-body);
+	--font-display: var(--font-body);
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
 	--transition: linear(
 		0,
 		0.006,
@@ -29,6 +27,17 @@
 	);
 }
 
+.brand-wordmark {
+	color: #fff;
+	font: 500 24px/1.1 var(--font-body);
+	letter-spacing: -.02em;
+	white-space: nowrap;
+}
+
+.light .brand-wordmark {
+	background: #0b1016;
+}
+
 @mixin light {
 	// general
 	--accent-pink: hsl(302, 100%, 76%);
@@ -42,8 +51,8 @@
 	--accent-blue-alt: hsl(220, 100%, 50%);
 	--accent-green: hsl(140, 70%, 74%);
 	--accent-green-alt: hsl(140, 66%, 55%);
-	--accent: var(--accent-pink);
-	--accent-alt: var(--accent-pink-alt);
+	--accent: #8fe3c4;
+	--accent-alt: #2b6a50;
 	--accent-pink-transparent: hsla(303, 100%, 50%, 0);
 	--accent-red-transparent: hsla(348, 100%, 50%, 0);
 	--accent-purple-transparent: hsla(264, 100%, 50%, 0);
@@ -56,16 +65,16 @@
 	--fg-on-accent: hsl(0, 0%, 0%);
 	--fg-on-badge: hsl(0, 0%, 0%);
 	// readable version of the accent color
-	--fg-accent: var(--accent-pink-muted);
+	--fg-accent: #2b6a50;
 	--fg-failure: var(--accent-red-alt);
 
 	--text-panel: hsl(0, 0%, 100%);
 
 	// backgrounds
-	--bg: hsl(0, 0%, 95%);
+	--bg: #ebe9df;
 
-	--bg-gradient-from: var(--accent-pink);
-	--bg-gradient-to: hsla(303, 100%, 50%, 0);
+	--bg-gradient-from: #8fe3c4;
+	--bg-gradient-to: #8fe3c400;
 	--bg-gradient-pink-from: var(--accent-pink);
 	--bg-gradient-pink-to: hsla(303, 100%, 50%, 0);
 	--bg-gradient-pink-alt-from: var(--accent-pink);
@@ -169,8 +178,8 @@
 	--accent-purple-alt: hsl(264, 100%, 50%);
 	--accent-blue: hsl(220, 100%, 78%);
 	--accent-blue-alt: hsl(220, 100%, 50%);
-	--accent: var(--accent-pink);
-	--accent-alt: var(--accent-pink-alt);
+	--accent: #8fe3c4;
+	--accent-alt: #52b38f;
 	--accent-green: hsl(140, 70%, 74%);
 	--accent-green-alt: hsl(140, 64%, 42%);
 	--accent-pink-transparent: hsla(303, 100%, 50%, 0);
@@ -188,12 +197,12 @@
 	--fg-failure: var(--accent-red);
 
 	// backgrounds
-	--bg: hsl(220, 5%, 15%);
+	--bg: #0b1016;
 
 	--text-panel: hsl(220, 4%, 24%);
 
-	--bg-gradient-from: hsla(303, 100%, 50%, 0.1);
-	--bg-gradient-to: hsla(303, 100%, 50%, 0);
+	--bg-gradient-from: #8fe3c41a;
+	--bg-gradient-to: #8fe3c400;
 	--bg-gradient-pink-from: hsla(303, 100%, 50%, 0.1);
 	--bg-gradient-pink-to: hsla(303, 100%, 50%, 0);
 	--bg-gradient-pink-alt-from: var(--accent-pink);

@@ -24,3 +24,7 @@ vite.config.ts.timestamp-*
 .idea
 
 testing
+.github-import/
+.local/
+source.tar.gz
+__pycache__/

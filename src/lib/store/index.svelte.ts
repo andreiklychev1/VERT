@@ -9,7 +9,7 @@ import type { Converter } from "#lib/converters/converter.svelte";
 import { priorityFor } from "#lib/converters/priority";
 import { vertdFetch } from "#lib/converters/vertd/vertd.svelte";
 import { m } from "#lib/paraglide/messages";
-import { baseLocale, setLocale } from "#lib/paraglide/runtime";
+import { baseLocale } from "#lib/paraglide/runtime";
 import { VertFile } from "#lib/types";
 import { conversionConcurrency, GB } from "#lib/util/consts";
 import { formatError } from "#lib/util/error";
@@ -814,33 +814,14 @@ export const theme = writable<"light" | "dark">("light");
 // locale is applied on mount ({@html} content is not updated during hydration)
 export const locale = writable(baseLocale);
 export const availableLocales = {
-	en: "English",
-	es: "Español",
-	fr: "Français",
-	de: "Deutsch",
-	it: "Italiano",
-	ba: "Bosanski",
-	hr: "Hrvatski",
-	id: "Bahasa Indonesia",
-	tr: "Türkçe",
-	ja: "日本語",
-	ko: "한국어",
-	pl: "Polski",
-	cs: "Čeština",
-	no: "Norsk",
-	el: "Ελληνικά",
-	"zh-Hans": "简体中文",
-	"zh-Hant": "繁體中文",
-	"pt-BR": "Português (Brasil)",
+	ru: "Русский",
 };
 
 export function updateLocale(newLocale: string) {
-	if (!Object.keys(availableLocales).includes(newLocale)) newLocale = "en";
+	if (newLocale !== "ru") newLocale = "ru";
 
 	log(["locale"], `set to ${newLocale}`);
 	localStorage.setItem("locale", newLocale);
-	// @ts-expect-error shush
-	setLocale(newLocale, { reload: false });
 	locale.set(newLocale);
 }
 
